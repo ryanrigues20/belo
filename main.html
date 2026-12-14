@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gold in Mumbai</title>
+
+  <!-- Tailwind via CDN for the template. For production, build Tailwind instead. -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+
+  <style>
+    /*
+      Frame shape follows the image that is shown, so the page never jumps
+      while the image loads. Keep these in step with the <source> rules below.
+        phone portrait       405x720   (single chart)
+        landscape            16:9      (480x270, 1280x720, 1920x1080)
+        tablet+ portrait     1080x1350 (both charts stacked)
+    */
+    .frame { aspect-ratio: 405 / 720; max-width: 26rem; }
+    @media (orientation: landscape) { .frame { aspect-ratio: 16 / 9; max-width: 64rem; } }
+    @media (min-width: 640px) and (orientation: portrait) { .frame { aspect-ratio: 4 / 5; max-width: 36rem; } }
+  </style>
+</head>
+
+<body class="min-h-screen bg-[#0E1116] text-[#F4EFE6] antialiased">
+
+  <main class="mx-auto flex max-w-5xl flex-col items-center gap-10 px-4 py-8 sm:px-6 sm:py-12">
+
+    <!-- Hero: the browser picks ONE image. First matching <source> wins, so order matters. -->
+    <figure class="frame w-full overflow-hidden rounded-2xl bg-white/5 shadow-2xl ring-1 ring-white/10">
+      <picture>
+        <!-- Large landscape screens -->
+        <source media="(min-width: 1280px) and (orientation: landscape)"
+                srcset="out/gold-growth-1920x1080.jpg">
+        <!-- Tablets and small laptops, landscape -->
+        <source media="(min-width: 640px) and (orientation: landscape)"
+                srcset="out/gold-growth-1280x720.jpg">
+        <!-- Phones held sideways -->
+        <source media="(orientation: landscape)"
+                srcset="out/gold-growth-480x270.jpg">
+        <!-- Tablets and larger, portrait: both charts stacked -->
+        <source media="(min-width: 640px)"
+                srcset="out/gold-growth-1080x1350.jpg">
+        <!-- Default: phones in portrait, single chart -->
+        <img src="out/gold-growth-405x720.jpg"
+             alt="Line chart of the average price of gold in Mumbai, in rupees per 10 grams. Source: RBI."
+             class="h-full w-full object-cover"
+             loading="eager" decoding="async">
+      </picture>
+    </figure>
+
+    <!-- Other uses of the same graphics: cards and thumbnails -->
+    <section class="grid w-full max-w-3xl grid-cols-1 gap-6 sm:grid-cols-[1fr_auto]">
+
+      <!-- Square card (800x800) -->
+      <article class="overflow-hidden rounded-2xl bg-white/5 ring-1 ring-white/10">
+        <img src="out/gold-growth-800x800.jpg"
+             alt="Chart of gold prices in Mumbai from April to 10 December 2026."
+             class="aspect-square w-full object-cover" loading="lazy" decoding="async">
+        <div class="p-4">
+          <h2 class="text-lg font-semibold">Gold in Mumbai</h2>
+          <p class="mt-1 text-sm text-[#B8B2A6]">Average price per 10 grams. Source: RBI.</p>
+        </div>
+      </article>
+
+      <!-- Thumbnail (200x200), e.g. for lists or link previews -->
+      <a href="#" class="flex items-center gap-4 self-start rounded-2xl bg-white/5 p-3 ring-1 ring-white/10 transition hover:bg-white/10 sm:flex-col sm:items-start">
+        <img src="out/gold-growth-200x200.jpg"
+             alt="Thumbnail of the gold price chart."
+             width="200" height="200"
+             class="h-24 w-24 shrink-0 rounded-xl object-cover sm:h-[200px] sm:w-[200px]"
+             loading="lazy" decoding="async">
+        <span class="text-sm font-medium text-[#E0B04A]">Read the data</span>
+      </a>
+    </section>
+
+  </main>
+</body>
+</html>
