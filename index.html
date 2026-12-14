@@ -12,11 +12,11 @@
     /*
       Frame shape follows the image that is shown, so the page never jumps
       while the image loads. Keep these in step with the <source> rules below.
-        phone portrait       405x720   (single chart)
-        landscape            16:9      (480x270, 1280x720, 1920x1080)
-        tablet+ portrait     1080x1350 (both charts stacked)
+        phone portrait       9:16  (405x720, or 1080x1920 on sharp screens)
+        landscape            16:9  (480x270, 1280x720, 1920x1080)
+        tablet+ portrait     4:5   (1080x1350)
     */
-    .frame { aspect-ratio: 405 / 720; max-width: 26rem; }
+    .frame { aspect-ratio: 9 / 16; max-width: 26rem; }
     @media (orientation: landscape) { .frame { aspect-ratio: 16 / 9; max-width: 64rem; } }
     @media (min-width: 640px) and (orientation: portrait) { .frame { aspect-ratio: 4 / 5; max-width: 36rem; } }
   </style>
@@ -29,19 +29,22 @@
     <!-- Hero: the browser picks ONE image. First matching <source> wins, so order matters. -->
     <figure class="frame w-full overflow-hidden rounded-2xl bg-white/5 shadow-2xl ring-1 ring-white/10">
       <picture>
+        <!-- Phones held sideways: matched by height, as many are wider than 640px -->
+        <source media="(orientation: landscape) and (max-height: 500px)"
+                srcset="gold-growth-480x270.jpg 1x, gold-growth-1280x720.jpg 2x">
         <!-- Large landscape screens -->
-        <source media="(min-width: 1280px) and (orientation: landscape)"
+        <source media="(orientation: landscape) and (min-width: 1280px)"
                 srcset="gold-growth-1920x1080.jpg">
-        <!-- Tablets and small laptops, landscape -->
-        <source media="(min-width: 640px) and (orientation: landscape)"
-                srcset="/gold-growth-1280x720.jpg">
-        <!-- Phones held sideways -->
+        <!-- Tablets, laptops and small windows, landscape -->
         <source media="(orientation: landscape)"
-                srcset="gold-growth-480x270.jpg">
-        <!-- Tablets and larger, portrait: both charts stacked -->
+                srcset="gold-growth-1280x720.jpg">
+        <!-- Tablets and larger, portrait -->
         <source media="(min-width: 640px)"
                 srcset="gold-growth-1080x1350.jpg">
-        <!-- Default: phones in portrait, single chart -->
+        <!-- Phones in portrait with high-density screens -->
+        <source media="(-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi)"
+                srcset="gold-growth-1080x1920.jpg">
+        <!-- Default: phones in portrait, standard screens -->
         <img src="gold-growth-405x720.jpg"
              alt="Line chart of the average price of gold in Mumbai, in rupees per 10 grams. Source: RBI."
              class="h-full w-full object-cover"
